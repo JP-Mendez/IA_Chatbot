@@ -12,10 +12,13 @@ export default function FlashcardsPage() {
               <p className="text-xs uppercase text-slate-500">
                 {card.topic} · {card.difficulty} · {card.status}
               </p>
-              <p className="mt-2 font-medium">Front: {card.front}</p>
-              <p className="mt-1 text-slate-700">Back: {card.back}</p>
-              <p className="mt-2">Active recall: {card.activeRecallQuestion}</p>
-              {card.cloze ? <p className="mt-1">Cloze: {card.cloze}</p> : null}
+              <p className="mt-2 font-medium">{card.front}</p>
+              <details className="mt-2">
+                <summary className="cursor-pointer font-medium text-slate-700">Show answer</summary>
+                <p className="mt-1 text-slate-700">{card.back}</p>
+                <p className="mt-2">Follow-up: {card.activeRecallQuestion}</p>
+                {card.cloze ? <p className="mt-1">Cloze: {card.cloze}</p> : null}
+              </details>
               <p className="mt-2 text-slate-600">Next review: {card.nextReviewDate}</p>
             </article>
           ))}
